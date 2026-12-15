@@ -134,7 +134,7 @@ scoreflow/
 
 - [x] 确认本文件 10.1 无遗漏/异议。
 - [x] `git init` 并建立基线（docs + prototype + Flutter 工程 + core 包）。
-- [x] Flutter 3.50.3 安装（`.tooling/`，脚本可复现）；[ ] Android SDK、Windows 桌面工具链、Xcode（借到 Mac 后）。
+- [x] Flutter 3.50.3 安装（`.tooling/`，脚本可复现）；[x] Android SDK 36 / build-tools 36.0.0 安装，profile APK 可构建；[ ] Windows 桌面工具链、Xcode（借到 Mac 后）。
 - [ ] 可借设备型号/系统版本确认（iPhone/iPad/Mac/Android 平板）——未完成。
 - [ ] Apple Developer 与国内渠道账号开始申请——未完成。
 - [ ] 3 个视觉方向（M0 第 3–5 天）——未开始。

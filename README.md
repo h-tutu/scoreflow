@@ -11,7 +11,7 @@
 | 设计文档 | v3：移动端 + 桌面端均为**原生 app（Flutter）**，见 [10-development-baseline.md](docs/10-development-baseline.md) |
 | 可交互原型 | `prototype/index.html`，仅用于验证交互与手感；**不是交付形态** |
 | 真实样本分析 | `docs/08-sample-analysis.md`，样本见 `assets/reference/guitar-tab-page-1.png` |
-| 正式开发 | **进行中 · M0**：Flutter 工程/纯 Dart 核心/20 页基准/导入管线已建立；见 [11-m0-runbook.md](docs/11-m0-runbook.md) |
+| 正式开发 | **进行中 · M0**：Flutter 工程/纯 Dart 核心/20 页基准/导入管线已建立；Android profile APK 已构建；见 [11-m0-runbook.md](docs/11-m0-runbook.md) |
 
 ## 载体决定
 

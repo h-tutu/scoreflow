@@ -274,7 +274,7 @@ class _StatsCard extends StatelessWidget {
                     const Icon(Icons.speed, size: 16, color: AppColors.accent),
                     const SizedBox(width: 6),
                     Text(
-                      '20 页 · 合成版式 · T ${totalHeight.toStringAsFixed(0)} px',
+                      '$pageCount 页 · 合成版式 · T ${totalHeight.toStringAsFixed(0)} px',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],

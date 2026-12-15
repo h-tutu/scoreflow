@@ -34,6 +34,16 @@ Current M0 screens:
 - **20 页基准**: synthetic 20-page virtual strip, FPS/RSS/progress overlay
 - **导入管线**: pick images, decode/hash/store/thumbs
 
+## Android build
+
+```sh
+./tool/dev.sh flutter build apk --profile --target-platform android-arm64
+# output: build/app/outputs/flutter-apk/app-profile.apk
+```
+
+A local profile APK is copied to `dist/scoreflow-m0-profile-arm64.apk` for
+sideloading. It has not been run on a device from this Linux host yet.
+
 ## M0 device runs
 
 See `../docs/11-m0-runbook.md` for Android/Windows measurement steps and the
