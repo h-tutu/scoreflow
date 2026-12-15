@@ -85,6 +85,8 @@
 
 ## 6.4 数据模型
 
+> 曲目与版本分层：`Song` 是作品（管理单位），`Score` 是曲谱版本（演奏单位），`ScorePage` 是图片页。不要再用 `Score.title` 当曲目名。
+
 ```dart
 typedef ID = String;
 
@@ -93,18 +95,29 @@ enum Engine { page, scroll, anchor }
 enum GapMode { uniform, perPage }
 enum AnchorKind { time, beat }
 
-class Score {
+class Song {
   final ID id;
   final String title;
   final String? composer;
+  final List<String> tags;
+  final ID? defaultScoreId;         // 默认演奏版本
+  final ID? coverScoreId;           // 封面取哪个版本
+  final int createdAt;              // epoch ms
+  final int updatedAt;
+}
+
+class Score {
+  final ID id;
+  final ID songId;                  // 属于哪个曲目
+  final String label;               // “吉他六线谱”“钢琴版”“C 调简谱”
   final String? instrument;
   final String? key;
-  final List<String> tags;
+  final PageSource source;
   final List<ScorePage> pages;
   final LayoutConfig layout;
   final PlaybackConfig playback;
   final ID? coverPageId;
-  final int createdAt; // epoch ms
+  final int createdAt;
   final int updatedAt;
 }
 
@@ -175,11 +188,18 @@ class Route {
   final int repeats;
 }
 
+class SetlistItem {
+  final ID songId;
+  final ID? scoreId;                // 空 = 使用 Song.defaultScoreId
+  final int sortIndex;
+}
+
 class Setlist {
   final ID id;
   final String name;
-  final List<ID> scoreIds;
+  final List<SetlistItem> items;
   final int createdAt;
+  final int updatedAt;
 }
 
 class PlaybackSession {
@@ -211,9 +231,10 @@ class Settings {
 
 - **不存“处理后图片”**：只存原图文件 + 裁切/旋转/色阶/遮罩参数，渲染时按需烘焙。撤销、重调、换设备都不失真。
 - **内容坐标 `c` 是持久化单位**：不是像素偏移 `y`，因为 `y` 依赖视口高度。
+- **v3 曲目/版本分层**：`Song` 管作品，`Score` 管可演奏版本；同一曲目可有多份谱。详见 [14-song-score-model.md](14-song-score-model.md)。
 - **v2 补齐参数**：`ImageAdjust`、`MaskRect`、`startC/endC` 与 03 的自动处理、局部遮罩、起止点对齐。
 - `schemaVersion` 存 `settings` 表；迁移前自动备份。
-- 速度档案按设备组（手机/平板）记忆，落在 `sessions` 扩展字段（P1）；不改变主模型。
+- 速度档案、引擎模式挂在 **Score 版本**上；同一曲目的不同版本可以有不同的速度和模式。设备组速度档案落 `sessions` 扩展字段（P1）。
 
 ## 6.5 存储
 
@@ -221,24 +242,26 @@ class Settings {
 
 | 表 | 主键 | 索引 | 内容 |
 |---|---|---|---|
-| `scores` | `id` | `updated_at`, `title` | 元数据 + layout/playback JSON |
+| `songs` | `id` | `updated_at`, `title` | 曲目元数据 + default/cover score |
+| `scores` | `id` | `song_id`, `updated_at` | 版本元数据 + layout/playback JSON |
 | `pages` | `id` | `score_id`, `sort_index` | 页参数（fileKey/宽高/裁切/调整/遮罩/页序） |
 | `files` | `key` | `ref_count` | 原图文件（sha256、路径、mime、字节数、引用计数） |
 | `thumbs` | `score_id_page_id` | `score_id` | 缩略图路径（长边 480） |
-| `setlists` | `id` | `updated_at` | 歌单 + 曲目顺序 |
+| `setlists` | `id` | `updated_at` | 歌单 |
+| `setlist_items` | `(setlist_id, sort_index)` | `setlist_id` | 曲目 + 指定版本 + 顺序 |
 | `sessions` | `score_id` | `updated_at` | 演奏快照（c/引擎/速度/锁定） |
 | `settings` | `key` | — | 设置 + `schemaVersion` |
 | `migrations` | `version` | — | 已应用迁移与时间 |
 
 约束与策略：
 
-- 开启 WAL、`foreign_keys=ON`；删除曲目在单事务内完成。
+- 开启 WAL、`foreign_keys=ON`；删除 Song 级联删除其 Score/Page/Thumb，删除 Score 只删该版本。
 - `tags/layout/playback/trim/adjust/masks` 用 JSON 列；页序用 `sort_index`，不依赖数组顺序。
 - 导入去重：文件内容 SHA-256；命中 `files.key` 则复用并 `ref_count++`。
-- 删除：事务内删 `scores/pages/thumbs`，`files.ref_count--`；为 0 时删文件。
+- 删除：事务内删 `songs/scores/pages/thumbs`，`files.ref_count--`；为 0 时删文件。
 - 启动时孤儿文件 GC：只清 `files` 无引用且超过 24h 的文件，避免误删导入中的临时文件。
-- 备份导出 `.scoreflow.zip`：`manifest.json`（schemaVersion + scores/pages/setlists/settings）+ `files/` + `thumbs/`；导入先解压到 staging，校验后原子替换。
-- 迁移：逐版 migration；迁移前写一份自动备份；迁移失败回滚并保留旧库。
+- 备份导出 `.scoreflow.zip`：`manifest.json`（schemaVersion + songs/scores/pages/setlists/setlist_items/settings）+ `files/` + `thumbs/`；导入先解压到 staging，校验后原子替换。
+- 迁移：逐版 migration；迁移前写一份自动备份；迁移失败回滚并保留旧库。v2→v3 按 [14-song-score-model.md](14-song-score-model.md) 把每条旧 Score 提升为“1 个 Song + 1 个默认版本”。
 
 ### 6.5.2 文件库
 

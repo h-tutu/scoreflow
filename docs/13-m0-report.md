@@ -61,3 +61,5 @@
 2. 在 Windows 10 22H2/11 + VS 2022 上 `flutter build windows --profile`，跑同一基准。
 3. 借到 iPhone/iPad/Mac 后补 iOS/iPadOS/macOS。
 4. 采集完数据后更新本报告，给出 **go / no-go**；未通过则按 07-D0 重评。
+
+> 2026-12-15 补充：新增 [曲目/曲谱版本模型](14-song-score-model.md)，MVP 估算增加约 2 人日；M0 验证范围不变。

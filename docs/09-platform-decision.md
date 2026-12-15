@@ -71,7 +71,7 @@ v1 方案把 PWA 作为唯一载体：一套 Web 代码覆盖 iOS/iPadOS、Andro
 
 - UI、导航、生命周期、测试、发布全部两套；
 - 领域层（布局、三引擎、时间轴）要么复制两份，要么抽 C++/Rust 核心，复杂度更高；
-- 估算从约 73 人日涨到 105–120 人日，且长期维护成本翻倍。
+- 估算从约 76 人日涨到 108–123 人日，且长期维护成本翻倍。
 
 本产品的界面不是平台控件密集型，而是**一块自绘谱面 + 少量控制条/列表**。Flutter 的自绘引擎正好匹配；平台能力通过 CoreMIDI、AVAudioEngine、Vision、SAF 等原生通道补齐。因此“非 UIKit 控件”不是关键缺陷。
 
@@ -93,7 +93,7 @@ RN 能复用原型里的 TypeScript 布局/引擎与测试向量，这是实际�
 
 1. **演奏稳定性**：AOT 原生二进制、Impeller/Skia 自绘、无 WebView；帧率、图片解码、内存和纹理由应用掌握，可针对 20 页长谱做虚拟卷与 LRU。
 2. **输入链路**：Flutter 直接接收硬件键盘事件；MIDI 通过 CoreMIDI / Android MIDI 平台通道；触觉、全屏、常亮、方向、生命周期都是一等能力。
-3. **单人可交付**：一套 Dart 领域层 + 一套 UI，iOS/Android 共享；预估比 PWA 多约 35%，但比双原生少约 30–40%。
+3. **单人可交付**：一套 Dart 领域层 + 一套 UI，iOS/Android 共享；预估比 PWA 多约 40%，但比双原生少约 30–40%。
 4. **自绘匹配**：谱面是 Canvas 密集型，不是平台控件密集型；Flutter 的渲染模型与 05 的虚拟卷/画布公式一致。
 5. **生态够用**：drift/SQLite、pdfrx、opencv_dart、wakelock_plus、share_plus、file_picker、flutter_midi_command 等覆盖关键路径；缺口用薄平台通道补。
 
@@ -116,7 +116,7 @@ RN 能复用原型里的 TypeScript 布局/引擎与测试向量，这是实际�
 | 发布 | 需 Apple Developer / Google Play 账号、隐私清单、Data safety、国内渠道合规；桌面需 Windows 签名、macOS 公证 |
 | 桌面 | Flutter Desktop 进入范围：Windows v1.0 完整对等，macOS v1.1；Linux P2；共享 Dart 核心，平台层/窗口/签名另做 |
 | 鸿蒙 | HarmonyOS NEXT P2；无官方 Flutter，需社区分支或 ArkUI 另写 |
-| 估算 | 移动端 MVP 约 61 + 20% ≈ 73 人日；v1.0 含 Windows 完整对等约 127–134 人日；macOS v1.1 另加 8–10 |
+| 估算 | 移动端 MVP 约 63 + 20% ≈ 76 人日；v1.0 含 Windows 完整对等约 130–137 人日；macOS v1.1 另加 8–10 |
 
 ## 9.7 验证闸门（M0）
 
