@@ -57,6 +57,7 @@ build/
 **/linux/flutter/generated_plugins.cmake
 
 # Build outputs / exports
+dist/
 exports/
 backups/
 *.scoreflow.zip
