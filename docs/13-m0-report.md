@@ -18,14 +18,25 @@
 | 3 个视觉方向 | ✅ | 深色舞台 / 纸感练习 / 中性工具；见 [12-theme-directions.md](12-theme-directions.md) |
 | go/no-go | ⏳ 待设备数据 | 需 Android/Windows 真机数据 + iOS/iPad 补测 |
 
-## 13.2 已验证
+## 13.2 界面证据
+
+手机尺寸（390×844）由真实 Flutter 组件渲染，不是网页原型：
+
+| 首页 | 20 页基准 | 导入管线 |
+|---|---|---|
+| ![首页](screenshots/m0/home.png) | ![基准](screenshots/m0/benchmark.png) | ![导入](screenshots/m0/import.png) |
+
+> 基准页的 0.0 fps 是渲染截图时的静态帧，不代表设备性能；真机数据见 13.3。
+> 生成脚本：`app/tool/app_screens_test.dart`。
+
+## 13.3 已验证
 
 - `./tool/check.sh`：core `dart analyze` + 25 测试；app `flutter analyze` + 2 widget 测试；全部通过。
 - Android profile APK：`dist/scoreflow-m0-profile-arm64.apk`（约 36.7MB，含 MIDI spike + 基准报告）。
 - `aapt dump badging`：包名 `com.scoreflow.app`，versionName `0.1.0`，minSdk 29，targetSdk 36，label「谱流」。
 - 视觉方向由真实 Flutter 组件渲染为 1200×820 PNG（`docs/design/*.png`），可复现。
 
-## 13.3 待采集
+## 13.4 待采集
 
 | 设备 | 场景 | 最低 FPS | 稳定 FPS | RSS 峰值 | 导入 20 张 | MIDI/HID | 结论 |
 |---|---|---|---|---|---|---|---|
@@ -35,7 +46,7 @@
 | iPad（借） | 20 页滚动 60s | | | | | | |
 | Mac（借） | 20 页滚动 60s | | | | | | |
 
-## 13.4 风险/边界
+## 13.5 风险/边界
 
 - **没有 Android 设备连接**：APK 已出，但 FPS/内存/白屏未验证；不能宣称 M0 通过。
 - **Windows 未构建**：Linux 主机无法验证 Windows 包；需 Windows 10 22H2/11 + VS 2022。
@@ -44,7 +55,7 @@
 - **本机模拟器不可用**：`/dev/kvm` 无当前用户权限，Android 模拟器只能软件模式且启动失败；不把模拟器数据当性能证据。
 - **MIDI 设备未测**：代码/插件已集成，需要 USB MIDI 踏板或键盘实测连接/断线。
 
-## 13.5 下一步
+## 13.6 下一步
 
 1. 安装 `dist/scoreflow-m0-profile-arm64.apk`，按 11 跑 Android 基准/导入/MIDI。
 2. 在 Windows 10 22H2/11 + VS 2022 上 `flutter build windows --profile`，跑同一基准。

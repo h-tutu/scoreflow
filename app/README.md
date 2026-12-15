@@ -45,6 +45,13 @@ A local profile APK (about 36.7 MB, includes the MIDI spike and benchmark report
 `dist/scoreflow-m0-profile-arm64.apk` for sideloading. It has not been run on a
 device from this Linux host yet.
 
+## Regenerate app screenshots
+
+```sh
+./tool/dev.sh flutter test tool/app_screens_test.dart
+# writes ../docs/screenshots/m0/*.png
+```
+
 ## M0 device runs
 
 See `../docs/11-m0-runbook.md` for Android/Windows measurement steps and the
