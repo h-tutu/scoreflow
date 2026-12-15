@@ -18,6 +18,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('虚拟卷基准 · M0'), findsOneWidget);
-    expect(find.text('M0 合成版式：只验证布局/绘制/滚动；真实图片解码在 M2 接入。'), findsOneWidget);
+    expect(find.textContaining('M0 合成版式'), findsOneWidget);
   });
 }

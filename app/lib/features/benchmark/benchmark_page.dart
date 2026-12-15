@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:scoreflow/features/benchmark/strip_painter.dart';
 import 'package:scoreflow/ui/theme/app_theme.dart';
 import 'package:scoreflow_core/scoreflow_core.dart';
@@ -67,10 +68,12 @@ class _BenchmarkPageState extends State<BenchmarkPage>
   void initState() {
     super.initState();
     _ticker = createTicker(_onTick)..start();
+    HardwareKeyboard.instance.addHandler(_handleKey);
   }
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_handleKey);
     _ticker.dispose();
     _scrollY.dispose();
     _stats.dispose();
@@ -121,6 +124,34 @@ class _BenchmarkPageState extends State<BenchmarkPage>
     )..play();
     _scrollY.value = 0;
     _stats.value = BenchmarkStats.empty;
+  }
+
+  bool _handleKey(KeyEvent event) {
+    if (event is KeyUpEvent) return false;
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.space) {
+      _togglePlay();
+      return true;
+    }
+    if (key == LogicalKeyboardKey.home) {
+      _reset();
+      return true;
+    }
+    if (key == LogicalKeyboardKey.pageDown ||
+        key == LogicalKeyboardKey.arrowDown ||
+        key == LogicalKeyboardKey.arrowRight) {
+      _engine?.advanceScreen();
+      _scrollY.value = _engine?.y ?? 0;
+      return true;
+    }
+    if (key == LogicalKeyboardKey.pageUp ||
+        key == LogicalKeyboardKey.arrowUp ||
+        key == LogicalKeyboardKey.arrowLeft) {
+      _engine?.backScreen();
+      _scrollY.value = _engine?.y ?? 0;
+      return true;
+    }
+    return false;
   }
 
   void _togglePlay() {
@@ -369,7 +400,8 @@ class _Controls extends StatelessWidget {
               ],
             ),
             Text(
-              'M0 合成版式：只验证布局/绘制/滚动；真实图片解码在 M2 接入。',
+              'M0 合成版式：只验证布局/绘制/滚动；真实图片解码在 M2 接入。\n'
+              '键盘：空格播放/暂停，PageUp/PageDown 前后一屏，Home 回到开头。',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
