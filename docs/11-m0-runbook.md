@@ -32,7 +32,7 @@ cd app
 操作：
 
 1. 打开「20 页基准」。
-2. 播放 60 秒，记录 FPS（稳定段取中位数/最低值）、RSS 峰值、是否白屏。
+2. 播放 60 秒，记录 FPS（稳定段取中位数/最低值）、RSS 峰值、是否白屏；点右上角「复制基准报告」可直接拿到文本汇总。
 3. 快速拖动/暂停/继续/改速，观察是否掉页、卡死。
 4. 返回首页，打开「导入管线」，选 20 张 1080×1527 图片，记录总耗时和单页尺寸。
 5. 返回首页，打开「MIDI 设备 spike」：插 USB MIDI 踏板，刷新/连接/踩键，确认能收到消息。
@@ -112,7 +112,7 @@ flutter run -d <device-id> --profile
 - `packages/scoreflow_core`：布局、停靠点、滚动引擎、翻页引擎、PCHIP 锚点，23 项测试通过
 - App M0 壳：首页、20 页合成虚拟卷基准（FPS/RSS/进度 overlay）、导入管线（选图/解码/哈希/原图+缩略图）、MIDI spike（设备发现/连接/消息日志）
 - `flutter analyze` / `flutter test` 通过
-- Android SDK 36 / build-tools 36.0.0 已安装；`app-profile.apk`（arm64，约 36.5MB，含 MIDI spike）构建成功，复制到 `dist/scoreflow-m0-profile-arm64.apk`
+- Android SDK 36 / build-tools 36.0.0 已安装；`app-profile.apk`（arm64，约 36.7MB，含 MIDI spike + 基准报告）构建成功，复制到 `dist/scoreflow-m0-profile-arm64.apk`
 
 未完成 / 受环境阻塞：
 

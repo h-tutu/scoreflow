@@ -11,25 +11,37 @@ import 'package:scoreflow_core/scoreflow_core.dart';
 class BenchmarkStats {
   const BenchmarkStats({
     required this.fps,
+    required this.minFps,
+    required this.avgFps,
+    required this.elapsedSeconds,
     required this.y,
     required this.content,
     required this.progress,
     required this.rssMb,
+    required this.peakRssMb,
   });
 
   static const BenchmarkStats empty = BenchmarkStats(
     fps: 0,
+    minFps: 0,
+    avgFps: 0,
+    elapsedSeconds: 0,
     y: 0,
     content: 0,
     progress: 0,
     rssMb: 0,
+    peakRssMb: 0,
   );
 
   final double fps;
+  final double minFps;
+  final double avgFps;
+  final double elapsedSeconds;
   final double y;
   final double content;
   final double progress;
   final double rssMb;
+  final double peakRssMb;
 }
 
 class BenchmarkPage extends StatefulWidget {
@@ -58,6 +70,9 @@ class _BenchmarkPageState extends State<BenchmarkPage>
   Duration? _lastTick;
   Duration _statsWindow = Duration.zero;
   int _frames = 0;
+  double _sessionSeconds = 0;
+  final List<double> _fpsSamples = <double>[];
+  double _peakRssMb = 0;
 
   ScoreLayout? _layout;
   ScrollEngine? _engine;
@@ -91,21 +106,55 @@ class _BenchmarkPageState extends State<BenchmarkPage>
     final dt = (elapsed - last).inMicroseconds / 1e6;
     engine.update(dt);
     _scrollY.value = engine.y;
+    if (engine.playing) _sessionSeconds += dt;
 
     _frames++;
     _statsWindow += Duration(microseconds: (dt * 1e6).round());
     if (_statsWindow >= const Duration(milliseconds: 500)) {
       final seconds = _statsWindow.inMicroseconds / 1e6;
+      final fps = seconds <= 0 ? 0.0 : _frames / seconds;
+      final rss = ProcessInfo.currentRss / (1024 * 1024);
+      if (fps > 0) _fpsSamples.add(fps);
+      if (rss > _peakRssMb) _peakRssMb = rss;
       _stats.value = BenchmarkStats(
-        fps: seconds <= 0 ? 0 : _frames / seconds,
+        fps: fps,
+        minFps: _fpsSamples.isEmpty ? 0 : _fpsSamples.reduce(_min),
+        avgFps: _fpsSamples.isEmpty
+            ? 0
+            : _fpsSamples.reduce((a, b) => a + b) / _fpsSamples.length,
+        elapsedSeconds: _sessionSeconds,
         y: engine.y,
         content: engine.content,
         progress: engine.progress,
-        rssMb: ProcessInfo.currentRss / (1024 * 1024),
+        rssMb: rss,
+        peakRssMb: _peakRssMb,
       );
       _frames = 0;
       _statsWindow = Duration.zero;
     }
+  }
+
+  double _min(double a, double b) => a < b ? a : b;
+
+  Future<void> _copyReport() async {
+    final stats = _stats.value;
+    final layout = _layout;
+    final report =
+        '''
+ScoreFlow M0 benchmark
+device: ${Platform.operatingSystem} ${Platform.operatingSystemVersion}
+pages: $pageCount
+viewport: ${_size.width.toStringAsFixed(0)} x ${_size.height.toStringAsFixed(0)}
+totalHeight: ${layout?.totalHeight.toStringAsFixed(1) ?? '-'}
+speed: ${_speed.toStringAsFixed(2)} screen/min
+elapsed: ${stats.elapsedSeconds.toStringAsFixed(1)} s
+fps current/min/avg: ${stats.fps.toStringAsFixed(1)} / ${stats.minFps.toStringAsFixed(1)} / ${stats.avgFps.toStringAsFixed(1)}
+rss current/peak: ${stats.rssMb.toStringAsFixed(0)} / ${stats.peakRssMb.toStringAsFixed(0)} MB
+''';
+    await Clipboard.setData(ClipboardData(text: report));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('基准报告已复制到剪贴板')));
   }
 
   void _ensureLayout(Size size) {
@@ -123,6 +172,9 @@ class _BenchmarkPageState extends State<BenchmarkPage>
       speedScreensPerMinute: _speed,
     )..play();
     _scrollY.value = 0;
+    _sessionSeconds = 0;
+    _fpsSamples.clear();
+    _peakRssMb = 0;
     _stats.value = BenchmarkStats.empty;
   }
 
@@ -172,6 +224,10 @@ class _BenchmarkPageState extends State<BenchmarkPage>
       ..reset()
       ..play();
     _scrollY.value = 0;
+    _sessionSeconds = 0;
+    _fpsSamples.clear();
+    _peakRssMb = 0;
+    _stats.value = BenchmarkStats.empty;
     setState(() {});
   }
 
@@ -181,6 +237,11 @@ class _BenchmarkPageState extends State<BenchmarkPage>
       appBar: AppBar(
         title: const Text('虚拟卷基准 · M0'),
         actions: <Widget>[
+          IconButton(
+            tooltip: '复制基准报告',
+            onPressed: _copyReport,
+            icon: const Icon(Icons.content_copy),
+          ),
           IconButton(
             tooltip: '重置',
             onPressed: _reset,
@@ -299,15 +360,21 @@ class _StatsCard extends StatelessWidget {
                     Text('fps', style: Theme.of(context).textTheme.bodyMedium),
                     const Spacer(),
                     _Metric(
-                      label: '内存',
-                      value: '${value.rssMb.toStringAsFixed(0)} MB',
+                      label: 'min/avg',
+                      value:
+                          '${value.minFps.toStringAsFixed(1)}/${value.avgFps.toStringAsFixed(1)}',
                     ),
                     const SizedBox(width: 14),
                     _Metric(
-                      label: '进度',
-                      value: '${(value.progress * 100).toStringAsFixed(0)}%',
+                      label: '峰值内存',
+                      value: '${value.peakRssMb.toStringAsFixed(0)} MB',
                     ),
                   ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '已运行 ${value.elapsedSeconds.toStringAsFixed(0)} s · 当前 ${value.rssMb.toStringAsFixed(0)} MB · 进度 ${(value.progress * 100).toStringAsFixed(0)}%',
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 8),
                 ClipRRect(

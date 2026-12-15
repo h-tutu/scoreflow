@@ -21,7 +21,7 @@
 ## 13.2 已验证
 
 - `./tool/check.sh`：core `dart analyze` + 23 测试；app `flutter analyze` + 2 widget 测试；全部通过。
-- Android profile APK：`dist/scoreflow-m0-profile-arm64.apk`（约 36.5MB，含 MIDI spike）。
+- Android profile APK：`dist/scoreflow-m0-profile-arm64.apk`（约 36.7MB，含 MIDI spike + 基准报告）。
 - `aapt dump badging`：包名 `com.scoreflow.app`，versionName `0.1.0`，minSdk 29，targetSdk 36，label「谱流」。
 - 视觉方向由真实 Flutter 组件渲染为 1200×820 PNG（`docs/design/*.png`），可复现。
 
