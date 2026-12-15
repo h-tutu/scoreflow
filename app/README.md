@@ -23,9 +23,11 @@ All Flutter/Dart commands should run through `./tool/dev.sh` so `HOME`,
 
 ## Run
 
+From this `app/` directory:
+
 ```sh
-./tool/dev.sh flutter pub get
-./tool/dev.sh flutter run -d <device-id>
+../tool/dev.sh flutter pub get
+../tool/dev.sh flutter run -d <device-id>
 ```
 
 Current M0 screens:
@@ -36,8 +38,10 @@ Current M0 screens:
 
 ## Android build
 
+From this `app/` directory:
+
 ```sh
-./tool/dev.sh flutter build apk --profile --target-platform android-arm64
+../tool/dev.sh flutter build apk --profile --target-platform android-arm64
 # output: build/app/outputs/flutter-apk/app-profile.apk
 ```
 
@@ -47,8 +51,10 @@ device from this Linux host yet.
 
 ## Regenerate app screenshots
 
+From this `app/` directory:
+
 ```sh
-./tool/dev.sh flutter test tool/app_screens_test.dart
+../tool/dev.sh flutter test tool/app_screens_test.dart
 # writes ../docs/screenshots/m0/*.png
 ```
 
