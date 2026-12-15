@@ -97,8 +97,8 @@ flutter run -d <device-id> --profile
 - [ ] 导入 20 张 < 5s（中端机）
 - [ ] HID 键盘 PageDown 连按 10 次不丢页
 - [ ] 有 MIDI 设备时能连接/断线重连
-- [ ] Android APK、Windows 包可构建
-- [ ] 3 个主题方向已出 mock
+- [x] Android profile APK 可构建；[ ] Windows 包可构建
+- [x] 3 个主题方向已出 mock（见 12）
 
 未通过项：记录设备、场景、复现步骤，回到 07 的 D0 重评。
 
@@ -110,18 +110,18 @@ flutter run -d <device-id> --profile
 - Flutter 3.50.3 SDK 安装到 `.tooling/`，提供 `tool/bootstrap-flutter.sh` / `tool/dev.sh` / `tool/check.sh`
 - Flutter 工程：iOS / Android / Windows / macOS runner，临时包名 `com.scoreflow.app`，最低版本已写入（iOS 16 / Android 29 / macOS 13）
 - `packages/scoreflow_core`：布局、停靠点、滚动引擎、翻页引擎、PCHIP 锚点，23 项测试通过
-- App M0 壳：首页、20 页合成虚拟卷基准（FPS/RSS/进度 overlay）、导入管线（选图/解码/哈希/原图+缩略图）
+- App M0 壳：首页、20 页合成虚拟卷基准（FPS/RSS/进度 overlay）、导入管线（选图/解码/哈希/原图+缩略图）、MIDI spike（设备发现/连接/消息日志）
 - `flutter analyze` / `flutter test` 通过
 - Android SDK 36 / build-tools 36.0.0 已安装；`app-profile.apk`（arm64，约 36.5MB，含 MIDI spike）构建成功，复制到 `dist/scoreflow-m0-profile-arm64.apk`
 
 未完成 / 受环境阻塞：
 
-- 开发主机是 Linux，缺 Android SDK、clang/CMake/Ninja/GTK dev，不能在本机构建 Android/Windows
+- 开发主机是 Linux：Android SDK 36 已装，可构建 APK；缺 Windows/Visual Studio 工具链，不能构建 Windows 包；缺 clang/CMake/Ninja/GTK dev，不能构建 Linux 桌面
 - 尚未在 Android 手机 / Windows 上跑真实基准（当前无连接设备）；iOS/iPad/Mac 设备需借用
-- 3 个主题方向 mock 已生成：`docs/design/*.png`，说明见 [12-theme-directions.md](12-theme-directions.md)
+- MIDI 代码已集成，但还没有 USB MIDI 踏板实测
 
 下一步：
 
 1. 把 `dist/scoreflow-m0-profile-arm64.apk` 装到 Android 手机，按 11.2 跑基准（或 `./tool/install-apk.sh`）
 2. 把真实帧率/内存/导入耗时填进 11.5 并给出 go/no-go
-3. 并行启动 3 个主题方向
+3. 从 [12-theme-directions.md](12-theme-directions.md) 选视觉方向，进入 M1 设计系统
