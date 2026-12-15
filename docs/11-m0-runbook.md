@@ -11,7 +11,7 @@
 
 应通过：
 
-- `scoreflow_core`：`dart analyze` + `dart test`（23 项）
+- `scoreflow_core`：`dart analyze` + `dart test`（25 项）
 - `app`：`flutter analyze` + `flutter test`（2 项）
 
 当前开发主机（Linux）缺少 Android SDK、clang/CMake/Ninja/GTK dev，因此不能直接构建 Android/Windows；不要在 Linux 上宣称移动端性能通过。
@@ -109,7 +109,7 @@ flutter run -d <device-id> --profile
 
 - Flutter 3.50.3 SDK 安装到 `.tooling/`，提供 `tool/bootstrap-flutter.sh` / `tool/dev.sh` / `tool/check.sh`
 - Flutter 工程：iOS / Android / Windows / macOS runner，临时包名 `com.scoreflow.app`，最低版本已写入（iOS 16 / Android 29 / macOS 13）
-- `packages/scoreflow_core`：布局、停靠点、滚动引擎、翻页引擎、PCHIP 锚点，23 项测试通过
+- `packages/scoreflow_core`：布局、停靠点、滚动引擎、翻页引擎、PCHIP 锚点，25 项测试通过
 - App M0 壳：首页、20 页合成虚拟卷基准（FPS/RSS/进度 overlay）、导入管线（选图/解码/哈希/原图+缩略图）、MIDI spike（设备发现/连接/消息日志）
 - `flutter analyze` / `flutter test` 通过
 - Android SDK 36 / build-tools 36.0.0 已安装；`app-profile.apk`（arm64，约 36.7MB，含 MIDI spike + 基准报告）构建成功，复制到 `dist/scoreflow-m0-profile-arm64.apk`

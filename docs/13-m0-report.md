@@ -9,7 +9,7 @@
 | 项 | 状态 | 证据 |
 |---|---|---|
 | Flutter 工程骨架 | ✅ | `app/`，iOS/Android/Windows/macOS runner；Android profile APK 构建成功 |
-| 纯 Dart 核心 | ✅ | `packages/scoreflow_core`：布局/停靠点/滚动/翻页/PCHIP；23 测试通过 |
+| 纯 Dart 核心 | ✅ | `packages/scoreflow_core`：布局/停靠点/滚动/翻页/PCHIP；25 测试通过 |
 | 20 页虚拟卷基准 | ✅ 代码 / ⏳ 真机 | 合成版式、FPS/RSS/进度 overlay、键盘控制；见 `benchmark_page.dart` |
 | 导入管线 | ✅ 代码 / ⏳ 真机 | 选图、解码、SHA-256、原图+缩略图落盘；见 `import_service.dart` |
 | HID 键盘 | ✅ 代码 / ⏳ 真机 | 硬件键盘 PageUp/PageDown/空格；Android profile APK 可装 |
@@ -20,7 +20,7 @@
 
 ## 13.2 已验证
 
-- `./tool/check.sh`：core `dart analyze` + 23 测试；app `flutter analyze` + 2 widget 测试；全部通过。
+- `./tool/check.sh`：core `dart analyze` + 25 测试；app `flutter analyze` + 2 widget 测试；全部通过。
 - Android profile APK：`dist/scoreflow-m0-profile-arm64.apk`（约 36.7MB，含 MIDI spike + 基准报告）。
 - `aapt dump badging`：包名 `com.scoreflow.app`，versionName `0.1.0`，minSdk 29，targetSdk 36，label「谱流」。
 - 视觉方向由真实 Flutter 组件渲染为 1200×820 PNG（`docs/design/*.png`），可复现。
@@ -41,6 +41,7 @@
 - **Windows 未构建**：Linux 主机无法验证 Windows 包；需 Windows 10 22H2/11 + VS 2022。
 - **iOS/iPad/Mac 未验证**：设备需借用；不能只凭模拟器宣称通过。
 - **性能代表性**：M0 基准是合成版式，验证布局/绘制/滚动；真实图片解码和内存要等导入管线在设备上跑。
+- **本机模拟器不可用**：`/dev/kvm` 无当前用户权限，Android 模拟器只能软件模式且启动失败；不把模拟器数据当性能证据。
 - **MIDI 设备未测**：代码/插件已集成，需要 USB MIDI 踏板或键盘实测连接/断线。
 
 ## 13.5 下一步

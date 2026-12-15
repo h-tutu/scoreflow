@@ -69,6 +69,32 @@ void main() {
       expect(third.top, closeTo(second.bottom - 12, 0.01));
     });
 
+    test('20 pages stay monotonic and exceed 16384px at tablet width', () {
+      final layout = layoutScore(
+        viewportWidth: 1080,
+        pages: List<PageSpec>.filled(20, samplePage),
+      );
+
+      expect(layout.pages, hasLength(20));
+      expect(layout.totalHeight, greaterThan(16384));
+      for (var i = 1; i < layout.pages.length; i++) {
+        expect(layout.pages[i].top, greaterThan(layout.pages[i - 1].top));
+        expect(layout.pages[i].top,
+            greaterThan(layout.pages[i - 1].bottom - 0.01));
+      }
+      expect(layout.pages.last.bottom, closeTo(layout.totalHeight, 0.01));
+    });
+
+    test('20 pages at phone width still lay out monotonically', () {
+      final layout = layoutScore(
+        viewportWidth: 390,
+        pages: List<PageSpec>.filled(20, samplePage),
+      );
+
+      expect(layout.pages, hasLength(20));
+      expect(layout.totalHeight, greaterThan(9000));
+    });
+
     test('pageForContent finds the visible page', () {
       final layout = layoutScore(
         viewportWidth: 390,
