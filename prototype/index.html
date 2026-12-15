@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1116">
+  <meta name="color-scheme" content="dark">
+  <title>谱流 ScoreFlow · 交互原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">谱</div>
+      <div class="brand-text">
+        <b>谱流 ScoreFlow</b>
+        <span>交互原型 v0.1</span>
+      </div>
+    </div>
+    <div class="score-title" id="scoreTitle">未命名曲谱</div>
+    <div class="top-actions">
+      <button id="btnImport" class="btn primary">导入图片</button>
+      <button id="btnDemo" class="btn ghost hide-sm">载入示例</button>
+      <button id="btnPanel" class="icon-btn" title="拼谱台">▤</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <b>拼谱台</b>
+        <span id="pageCount">0 页</span>
+      </div>
+
+      <div class="drop" id="drop">
+        <div class="drop-icon">＋</div>
+        <p>拖入曲谱图片</p>
+        <button class="btn small" id="btnImport2">选择文件</button>
+        <small>JPG / PNG / WebP，可多选</small>
+      </div>
+
+      <div class="panel-section" id="listSection">
+        <div class="section-label">页序 <small>拖拽或 ↑↓ 排序</small></div>
+        <div class="page-list" id="pageList"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-label">拼接</div>
+        <label class="row">
+          <span>页间距</span>
+          <input id="gapRange" type="range" min="0" max="120" step="1" value="24">
+          <output id="gapVal">24</output>
+        </label>
+        <button class="btn ghost small" id="btnAutoStitch">一键裁切页眉页脚</button>
+        <div class="crop-box hidden" id="cropBox">
+          <div class="section-label">裁切 · 第 <span id="cropPageNo">1</span> 页</div>
+          <label class="row">
+            <span>上</span>
+            <input id="trimTop" type="range" min="0" max="30" step="1" value="0">
+            <output id="trimTopVal">0%</output>
+          </label>
+          <label class="row">
+            <span>下</span>
+            <input id="trimBottom" type="range" min="0" max="30" step="1" value="0">
+            <output id="trimBottomVal">0%</output>
+          </label>
+          <button class="btn ghost small" id="btnApplyAllCrop">应用到全部</button>
+        </div>
+        <p class="hint">真实曲谱常见页眉二维码、页脚广告条：先裁页脚，再按页裁页眉；第 1 页可保留标题。</p>
+      </div>
+
+      <div class="panel-foot">
+        <span id="storageHint">本地处理 · 不上传</span>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="viewport" id="viewport">
+        <div class="strip" id="strip"></div>
+        <div class="reading-line" id="readingLine"><span>阅读线</span></div>
+        <div class="shade top"></div>
+        <div class="shade bottom"></div>
+
+        <div class="empty" id="empty">
+          <div class="empty-card">
+            <div class="empty-mark">谱</div>
+            <h1>把一叠曲谱，拼成一条会自己走的谱。</h1>
+            <p>导入几张图片 → 排序、裁掉页眉页脚 → 拼接 → 按速度或节奏自动走谱。</p>
+            <div class="empty-actions">
+              <button class="btn primary" id="btnEmptyImport">导入图片</button>
+              <button class="btn ghost" id="btnEmptyDemo">载入示例曲谱</button>
+            </div>
+            <small>示例会模拟真实版式：页眉二维码、页脚广告条、页中水印。</small>
+          </div>
+        </div>
+
+        <div class="count-ring hidden" id="countRing"><span id="countText">5</span></div>
+        <div class="count-in hidden" id="countIn"><span id="countInText">4</span><small>预备拍</small></div>
+        <div class="lock-badge hidden" id="lockBadge">已锁定</div>
+        <div class="toast" id="toast"></div>
+      </div>
+
+      <div class="controls hidden" id="controls">
+        <button class="play-btn" id="btnPlay" title="播放 / 暂停（空格）">▶</button>
+
+        <div class="seg" id="modeSeg">
+          <button data-mode="page" class="on">翻页</button>
+          <button data-mode="scroll">滚动</button>
+          <button data-mode="manual">手动</button>
+        </div>
+
+        <div class="speed-group">
+          <span class="speed-label">速度</span>
+          <input id="speedRange" type="range" min="0.2" max="6" step="0.1" value="1.5">
+          <output id="speedVal">1.5 屏/分</output>
+          <span class="pace-hint" id="paceHint"></span>
+        </div>
+
+        <div class="progress-group">
+          <div class="progress-track" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-meta">
+            <span id="pageIndicator">— / —</span>
+            <span id="progressText">0%</span>
+          </div>
+        </div>
+
+        <div class="ctrl-actions">
+          <button class="icon-btn" id="btnLock" title="演奏锁（L）">锁</button>
+          <button class="icon-btn" id="btnNight" title="夜间（D）">◐</button>
+          <button class="icon-btn" id="btnFull" title="全屏（F）">全</button>
+          <button class="icon-btn" id="btnSettings" title="设置">⚙</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="scrim hidden" id="scrim"></div>
+
+  <div class="sheet hidden" id="settingsSheet">
+    <div class="sheet-head">
+      <b>设置</b>
+      <button class="icon-btn" id="btnCloseSettings">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="row">
+        <span>阅读线（滚动）</span>
+        <input id="readRange" type="range" min="20" max="55" step="1" value="35">
+        <output id="readVal">35%</output>
+      </label>
+      <label class="row">
+        <span>页间距</span>
+        <input id="gapRange2" type="range" min="0" max="120" step="1" value="24">
+        <output id="gapVal2">24</output>
+      </label>
+      <label class="switch">
+        <input id="countInChk" type="checkbox">
+        <span>预备拍（4 拍）</span>
+      </label>
+      <label class="switch">
+        <input id="metroChk" type="checkbox">
+        <span>节拍器</span>
+      </label>
+      <label class="row">
+        <span>BPM</span>
+        <input id="bpmRange" type="range" min="40" max="200" step="1" value="80">
+        <output id="bpmVal">80</output>
+      </label>
+
+      <div class="calib">
+        <div class="section-label">按整曲时长校准</div>
+        <div class="calib-row">
+          <input id="durationInput" type="number" min="0.5" max="30" step="0.5" placeholder="例如 4.0">
+          <span>分钟</span>
+          <button class="btn small" id="btnApplyDuration">应用</button>
+        </div>
+        <p class="hint">速度 = 总屏数 ÷ 时长。应用后会覆盖当前速度。</p>
+      </div>
+
+      <div class="shortcuts">
+        <div class="section-label">快捷键 / 踏板</div>
+        <div class="keys">
+          <span><kbd>空格</kbd> 播放/暂停</span>
+          <span><kbd>→</kbd><kbd>PgDn</kbd> 前进</span>
+          <span><kbd>←</kbd><kbd>PgUp</kbd> 后退</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> 调速</span>
+          <span><kbd>L</kbd> 演奏锁</span>
+          <span><kbd>F</kbd> 全屏</span>
+          <span><kbd>D</kbd> 夜间</span>
+          <span><kbd>Home</kbd> 回到开头</span>
+        </div>
+        <p class="hint">蓝牙翻页踏板通常以键盘形式工作，发送 PageUp/PageDown/方向键，浏览器可直接接收。</p>
+      </div>
+
+      <button class="btn ghost danger" id="btnReset">重置全部设置</button>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

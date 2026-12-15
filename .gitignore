@@ -1,0 +1,88 @@
+# Local toolchain (Flutter SDK, Android SDK, etc.)
+.tooling/
+
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+**/.dart_tool/
+**/generated_plugin_registrant.dart
+
+# Flutter / Dart local config
+.flutter-plugins
+.flutter-plugins-dependencies
+.fvm/
+.fvmrc.local
+*.iml
+.idea/
+.vscode/
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/**/*.jks
+**/android/**/*.keystore
+
+# iOS / macOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/ephemeral/
+**/macos/Pods/
+**/macos/Flutter/ephemeral/
+**/macos/Flutter/Flutter.framework
+**/macos/Flutter/Flutter.podspec
+**/macos/.symlinks/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Windows
+**/windows/flutter/ephemeral/
+**/windows/runner/Debug/
+**/windows/runner/Release/
+**/windows/**/*.vcxproj.user
+**/windows/**/*.sln.docstates
+
+# Linux
+**/linux/flutter/ephemeral/
+**/linux/flutter/generated_plugin_registrant.*
+**/linux/flutter/generated_plugins.cmake
+
+# Build outputs / exports
+exports/
+backups/
+*.scoreflow.zip
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.msix
+*.exe
+*.AppImage
+*.deb
+*.rpm
+
+# Test / coverage
+coverage/
+test-results/
+*.golden.diff.png
+failures/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local secrets
+.env
+.env.*
+!/.env.example
