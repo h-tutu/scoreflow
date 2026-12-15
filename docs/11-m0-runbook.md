@@ -35,7 +35,8 @@ cd app
 2. 播放 60 秒，记录 FPS（稳定段取中位数/最低值）、RSS 峰值、是否白屏。
 3. 快速拖动/暂停/继续/改速，观察是否掉页、卡死。
 4. 返回首页，打开「导入管线」，选 20 张 1080×1527 图片，记录总耗时和单页尺寸。
-5. 截图保存到 `docs/assets/m0/`（可选）。
+5. 返回首页，打开「MIDI 设备 spike」：插 USB MIDI 踏板，刷新/连接/踩键，确认能收到消息。
+6. 截图保存到 `docs/assets/m0/`（可选）。
 
 可辅助采集：
 
@@ -111,13 +112,13 @@ flutter run -d <device-id> --profile
 - `packages/scoreflow_core`：布局、停靠点、滚动引擎、翻页引擎、PCHIP 锚点，23 项测试通过
 - App M0 壳：首页、20 页合成虚拟卷基准（FPS/RSS/进度 overlay）、导入管线（选图/解码/哈希/原图+缩略图）
 - `flutter analyze` / `flutter test` 通过
-- Android SDK 36 / build-tools 36.0.0 已安装；`app-profile.apk`（arm64，约 30MB）构建成功，复制到 `dist/scoreflow-m0-profile-arm64.apk`
+- Android SDK 36 / build-tools 36.0.0 已安装；`app-profile.apk`（arm64，约 36.5MB，含 MIDI spike）构建成功，复制到 `dist/scoreflow-m0-profile-arm64.apk`
 
 未完成 / 受环境阻塞：
 
 - 开发主机是 Linux，缺 Android SDK、clang/CMake/Ninja/GTK dev，不能在本机构建 Android/Windows
 - 尚未在 Android 手机 / Windows 上跑真实基准（当前无连接设备）；iOS/iPad/Mac 设备需借用
-- 3 个主题方向 mock 尚未开始
+- 3 个主题方向 mock 已生成：`docs/design/*.png`，说明见 [12-theme-directions.md](12-theme-directions.md)
 
 下一步：
 

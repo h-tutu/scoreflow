@@ -41,8 +41,9 @@ Current M0 screens:
 # output: build/app/outputs/flutter-apk/app-profile.apk
 ```
 
-A local profile APK is copied to `dist/scoreflow-m0-profile-arm64.apk` for
-sideloading. It has not been run on a device from this Linux host yet.
+A local profile APK (about 36.5 MB, includes the MIDI spike) is copied to
+`dist/scoreflow-m0-profile-arm64.apk` for sideloading. It has not been run on a
+device from this Linux host yet.
 
 ## M0 device runs
 

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scoreflow/features/benchmark/benchmark_page.dart';
 import 'package:scoreflow/features/import/import_demo_page.dart';
+import 'package:scoreflow/features/midi/midi_spike_page.dart';
 import 'package:scoreflow/ui/theme/app_theme.dart';
 
 class HomePage extends StatelessWidget {
@@ -76,6 +77,7 @@ class HomePage extends StatelessWidget {
             _HeroCard(
               onBenchmark: () => _open(context, const BenchmarkPage()),
               onImport: () => _open(context, const ImportDemoPage()),
+              onMidi: () => _open(context, const MidiSpikePage()),
             ),
             const SizedBox(height: 16),
             const _StatusCard(),
@@ -93,10 +95,15 @@ class HomePage extends StatelessWidget {
 }
 
 class _HeroCard extends StatelessWidget {
-  const _HeroCard({required this.onBenchmark, required this.onImport});
+  const _HeroCard({
+    required this.onBenchmark,
+    required this.onImport,
+    required this.onMidi,
+  });
 
   final VoidCallback onBenchmark;
   final VoidCallback onImport;
+  final VoidCallback onMidi;
 
   @override
   Widget build(BuildContext context) {
@@ -136,6 +143,15 @@ class _HeroCard extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onMidi,
+              icon: const Icon(Icons.cable),
+              label: const Text('MIDI 设备 spike'),
+            ),
           ),
         ],
       ),

@@ -11,7 +11,7 @@
 | 设计文档 | v3：移动端 + 桌面端均为**原生 app（Flutter）**，见 [10-development-baseline.md](docs/10-development-baseline.md) |
 | 可交互原型 | `prototype/index.html`，仅用于验证交互与手感；**不是交付形态** |
 | 真实样本分析 | `docs/08-sample-analysis.md`，样本见 `assets/reference/guitar-tab-page-1.png` |
-| 正式开发 | **进行中 · M0**：Flutter 工程/纯 Dart 核心/20 页基准/导入管线已建立；Android profile APK 已构建；见 [11-m0-runbook.md](docs/11-m0-runbook.md) |
+| 正式开发 | **进行中 · M0**：Flutter 工程/纯 Dart 核心/20 页基准/导入管线/MIDI spike/3 个视觉方向已建立；Android profile APK 已构建；见 [11](docs/11-m0-runbook.md)、[12](docs/12-theme-directions.md) |
 
 ## 载体决定
 
@@ -62,6 +62,7 @@
 | [09-platform-decision.md](docs/09-platform-decision.md) | 平台载体决策：为什么放弃 PWA、为什么选 Flutter |
 | [10-development-baseline.md](docs/10-development-baseline.md) | 开发前已确认决策、M0 范围/验收、工程结构与开工清单 |
 | [11-m0-runbook.md](docs/11-m0-runbook.md) | M0 设备运行手册、记录表与 go/no-go |
+| [12-theme-directions.md](docs/12-theme-directions.md) | M0 三个视觉方向（深色舞台 / 纸感练习 / 中性工具） |
 
 ## 开发
 
@@ -110,7 +111,7 @@
 ```
 scoreflow/
 ├── README.md
-├── docs/                    设计文档（01–11）
+├── docs/                    设计文档（01–12）
 ├── prototype/               可交互原型（index.html + styles.css + app.js）
 ├── app/                     Flutter 应用（iOS/Android/Windows/macOS）
 ├── packages/scoreflow_core/ 纯 Dart 核心（布局/停靠点/引擎/时间轴）
