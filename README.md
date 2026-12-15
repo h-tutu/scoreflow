@@ -63,6 +63,7 @@
 | [10-development-baseline.md](docs/10-development-baseline.md) | 开发前已确认决策、M0 范围/验收、工程结构与开工清单 |
 | [11-m0-runbook.md](docs/11-m0-runbook.md) | M0 设备运行手册、记录表与 go/no-go |
 | [12-theme-directions.md](docs/12-theme-directions.md) | M0 三个视觉方向（深色舞台 / 纸感练习 / 中性工具） |
+| [13-m0-report.md](docs/13-m0-report.md) | M0 技术验证报告：已完成/待采集/风险 |
 
 ## 开发
 
@@ -111,7 +112,7 @@
 ```
 scoreflow/
 ├── README.md
-├── docs/                    设计文档（01–12）
+├── docs/                    设计文档（01–13）
 ├── prototype/               可交互原型（index.html + styles.css + app.js）
 ├── app/                     Flutter 应用（iOS/Android/Windows/macOS）
 ├── packages/scoreflow_core/ 纯 Dart 核心（布局/停靠点/引擎/时间轴）
