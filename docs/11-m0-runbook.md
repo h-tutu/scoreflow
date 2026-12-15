@@ -121,6 +121,6 @@ flutter run -d <device-id> --profile
 
 下一步：
 
-1. 把 `dist/scoreflow-m0-profile-arm64.apk` 装到 Android 手机，按 11.2 跑基准（或 `adb install`）
+1. 把 `dist/scoreflow-m0-profile-arm64.apk` 装到 Android 手机，按 11.2 跑基准（或 `./tool/install-apk.sh`）
 2. 把真实帧率/内存/导入耗时填进 11.5 并给出 go/no-go
 3. 并行启动 3 个主题方向

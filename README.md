@@ -69,6 +69,9 @@
 ./tool/bootstrap-flutter.sh   # 首次，安装 Flutter 3.50.3 到 .tooling/
 ./tool/check.sh               # core + app 的 analyze/test
 ./tool/dev.sh flutter run -d <device-id>
+
+# 或安装已构建的 Android profile APK
+./tool/install-apk.sh
 ```
 
 工程说明见 [app/README.md](app/README.md)，M0 设备运行见 [11-m0-runbook.md](docs/11-m0-runbook.md)。
